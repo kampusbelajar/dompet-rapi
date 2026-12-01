@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Dompet Rapi: catat pemasukan, pengeluaran, dan target tabungan dalam Rupiah.">
+  <title>Dompet Rapi</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-view="auth">
+
+  <!-- ===== Bar atas ===== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="menu-btn" data-act="drawer" aria-label="Buka menu" aria-controls="drawer" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="app-title">Dompetku</div>
+      <button type="button" class="logout-btn" data-act="logout">Keluar</button>
+    </div>
+  </header>
+
+  <!-- =====================================================
+       HALAMAN MASUK & DAFTAR
+       ===================================================== -->
+  <main class="auth" id="auth">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="auth-emoji" aria-hidden="true">💲</div>
+        <div>
+          <div class="auth-name">Dompetku</div>
+          <div class="auth-sub">Mengelola Keuangan Pribadi</div>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Masuk atau daftar">
+        <button type="button" role="tab" id="tabLogin" aria-selected="true" aria-controls="loginForm" data-act="auth-tab" data-tab="login">Masuk</button>
+        <button type="button" role="tab" id="tabRegister" aria-selected="false" aria-controls="registerForm" data-act="auth-tab" data-tab="register">Daftar</button>
+      </div>
+
+      <!-- Form masuk -->
+      <form class="auth-form" id="loginForm" role="tabpanel" aria-labelledby="tabLogin" novalidate>
+        <h1>Masuk ke akunmu</h1>
+        <label class="field"><span>Email</span>
+          <input class="input" type="email" id="login-email" autocomplete="username" placeholder="nama@email.com" required>
+        </label>
+        <label class="field"><span>Kata sandi</span>
+          <span class="pw">
+            <input class="input" type="password" id="login-password" autocomplete="current-password" placeholder="Kata sandimu" required>
+            <button type="button" class="pw-btn" data-act="toggle-pw" data-target="login-password" aria-label="Tampilkan kata sandi"></button>
+          </span>
+        </label>
+        <label class="check"><input type="checkbox" id="login-remember" checked> Ingat saya di perangkat ini</label>
+        <p class="form-error" id="loginErr" role="alert" hidden></p>
+        <button type="submit" class="btn primary block" id="loginSubmit">Masuk</button>
+        <p class="auth-switch">Belum punya akun? <button type="button" class="link-btn" data-act="auth-tab" data-tab="register">Daftar sekarang</button></p>
+      </form>
+
+      <!-- Form daftar -->
+      <form class="auth-form" id="registerForm" role="tabpanel" aria-labelledby="tabRegister" novalidate hidden>
+        <h1>Buat akun baru</h1>
+        <label class="field"><span>Nama</span>
+          <input class="input" type="text" id="reg-name" autocomplete="name" maxlength="40" placeholder="Nama panggilanmu" required>
+        </label>
+        <label class="field"><span>Email</span>
+          <input class="input" type="email" id="reg-email" autocomplete="email" placeholder="nama@email.com" required>
+        </label>
+        <label class="field"><span>Kata sandi</span>
+          <span class="pw">
+            <input class="input" type="password" id="reg-password" autocomplete="new-password" placeholder="Minimal 8 karakter, huruf dan angka" required>
+            <button type="button" class="pw-btn" data-act="toggle-pw" data-target="reg-password" aria-label="Tampilkan kata sandi"></button>
+          </span>
+        </label>
+        <label class="field"><span>Ulangi kata sandi</span>
+          <input class="input" type="password" id="reg-confirm" autocomplete="new-password" placeholder="Ketik ulang kata sandi" required>
+        </label>
+        <p class="form-error" id="registerErr" role="alert" hidden></p>
+        <button type="submit" class="btn primary block" id="registerSubmit">Buat akun</button>
+        <p class="auth-switch">Sudah punya akun? <button type="button" class="link-btn" data-act="auth-tab" data-tab="login">Masuk</button></p>
+      </form>
+
+      <p class="auth-note">Akun dan catatan tersimpan di browser ini saja, tidak dikirim ke server.</p>
+    </div>
+  </main>
+
+  <!-- =====================================================
+       APLIKASI
+       ===================================================== -->
+  <div class="layout" id="app" hidden>
+    <!-- Menu samping -->
+    <aside class="drawer" id="drawer" aria-label="Menu">
+      <div class="drawer-head">
+        <div class="drawer-name" id="drawerName"></div>
+        <div class="drawer-sub">Pengelola Keuangan</div>
+      </div>
+      <nav class="nav">
+        <a class="nav-item" href="#dashboard" data-page="dashboard"><span class="emo" aria-hidden="true">🏛️</span>Dashboard</a>
+        <a class="nav-item" href="#pemasukan" data-page="pemasukan"><span class="emo" aria-hidden="true">💰</span>Pemasukan</a>
+        <a class="nav-item" href="#pengeluaran" data-page="pengeluaran"><span class="emo" aria-hidden="true">🧾</span>Pengeluaran</a>
+        <a class="nav-item" href="#tabungan" data-page="tabungan"><span class="emo" aria-hidden="true">🎯</span>Target Tabungan</a>
+        <a class="nav-item" href="#laporan" data-page="laporan"><span class="emo" aria-hidden="true">📅</span>Laporan</a>
+      </nav>
+      <div class="drawer-foot" id="drawerFoot"></div>
+    </aside>
+    <div class="scrim" id="scrim" data-act="drawer-close"></div>
+
+    <!-- Isi halaman (dibuat oleh script.js) -->
+    <main class="content" id="content"></main>
+  </div>
+
+  <!-- Wadah formulir (isi dibuat oleh script.js) -->
+  <dialog class="dlg" id="dlg" aria-labelledby="dlgTitle"></dialog>
+
+  <!-- Pesan singkat -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
